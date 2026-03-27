@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Director {
+  id        String    @id @default(cuid())
+  name      String
+  pista     String
+  phone     String
+  email     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  invoices  Invoice[]
+  logs      BillingLog[]
+}
+
+model Invoice {
+  id         String    @id @default(cuid())
+  nfNumber   String    @unique
+  items      String
+  amount     Float
+  issueDate  DateTime
+  dueDate    DateTime
+  status     InvoiceStatus @default(PENDING)
+  reminders  Int       @default(0)
+  directorId String
+  director   Director  @relation(fields: [directorId], references: [id], onDelete: Cascade)
+  logs       BillingLog[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([status])
+  @@index([dueDate])
+  @@index([directorId])
+}
+
+model BillingLog {
+  id         String   @id @default(cuid())
+  type       LogType
+  channel    String   @default("whatsapp")
+  template   String?
+  message    String?
+  status     String   @default("sent")
+  zapiMsgId  String?
+  directorId String
+  director   Director @relation(fields: [directorId], references: [id], onDelete: Cascade)
+  invoiceId  String
+  invoice    Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@index([directorId])
+  @@index([invoiceId])
+  @@index([createdAt])
+}
+
+enum InvoiceStatus {
+  PENDING
+  OVERDUE
+  PAID
+}
+
+enum LogType {
+  AUDIO
+  TEXT
+  AUTO_AUDIO
+  AUTO_TEXT
+}

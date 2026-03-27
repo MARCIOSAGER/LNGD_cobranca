@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --bg: #08090d;
+  --card: #11131a;
+  --surface: #1c2030;
+  --border: #1e2236;
+  --gold: #c9a54e;
+  --gold-light: #ddc06e;
+  --text: #e8e4dc;
+  --text-sec: #8b8a87;
+  --text-muted: #5a5955;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
